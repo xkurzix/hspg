@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schaltberechtigungsprüfung – Übungsquiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <h1>⚡ Schaltberechtigungsprüfung</h1>
+        <div class="subtitle">Übungsquiz – Fragenkatalog ÖVE/ÖNORM EN 50110-1</div>
+
+        <div class="card">
+
+            <!-- START SCREEN -->
+            <div id="screen-start" class="center">
+                <div class="start-icon">🟡</div>
+                <p>Es werden zufällig Multiple-Choice-Fragen aus dem Fragenkatalog gestellt.<br>
+                    Wähle die richtige(n) Antwort(en) und klicke auf <strong>Weiter</strong>.<br>
+                    Am Ende siehst du eine Übersicht über alle Fragen.</p>
+                <button class="btn" id="btn-start">Start</button>
+            </div>
+
+            <!-- QUIZ SCREEN -->
+            <div id="screen-quiz" class="hidden">
+                <div class="progress-row">
+                    <span id="progress-label">Frage 1 / 20</span>
+                    <span id="score-label">Richtig: 0</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="question-text" id="question-text"></div>
+                <div id="options-container"></div>
+
+                <div class="feedback" id="feedback"></div>
+
+                <div class="actions">
+                    <button class="btn secondary" id="btn-check">Prüfen</button>
+                    <button class="btn hidden" id="btn-next">Weiter</button>
+                </div>
+            </div>
+
+            <!-- SUMMARY SCREEN -->
+            <div id="screen-summary" class="hidden">
+                <div class="score-big" id="final-score"></div>
+                <div class="score-sub" id="final-sub"></div>
+                <div id="summary-list"></div>
+                <div class="center" style="margin-top:18px;">
+                    <button class="btn" id="btn-restart">Neues Quiz starten</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const questions = {
+            "questions": [
+                {
+                    "q": "Was umfasst der Begriff „Elektrische Anlage“?",
+                    "multi": false,
+                    "options": [
+                        "Bestimmte Anlagen im EVU Bereich",
+                        "Alle Anlagen, welche der öffentlichen Stromversorgung dienen",
+                        "Alle Anlagen mit elektrischen Betriebsmitteln zur Erzeugung, Übertragung, Umwandlung, Verteilung und Anwendung elektrischer Energie"
+                    ],
+                    "correct": [
+                        2
+                    ]
+                },
+                {
+                    "q": "Was umfasst der Begriff „Anlagenbetreiber“?",
+                    "multi": false,
+                    "options": [
+                        "Person, der eine Produktionsanlage bedient",
+                        "Person mit der Gesamtverantwortung für den sicheren Betrieb der elektrischen Anlage",
+                        "Ein Verantwortlicher, der auf den raschen Betrieb der Anlage zu achten hat"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Was umfasst der Begriff „Anlagenverantwortlicher“?",
+                    "multi": false,
+                    "options": [
+                        "Person, welche die Verantwortung für eine Produktionsanlage trägt",
+                        "Person, welche die Verantwortung für den sicheren Betrieb der elektrischen Anlage während der Durchführung von Arbeiten trägt",
+                        "Ein Verantwortlicher, der auf den geregelten Betrieb der elektrischen Anlage zu achten hat"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Was umfasst der Begriff „Arbeitsverantwortlicher“?",
+                    "multi": false,
+                    "options": [
+                        "Ein fleißiger Arbeiter mit hohem Verantwortungsbewusstsein",
+                        "Eine beauftragte Person, welche die unmittelbare Verantwortung für die Durchführung der Arbeit an der Arbeitsstelle hat",
+                        "Ein Verantwortlicher, der auf die rasche Leistungserbringung zu achten hat",
+                        "Erteilt die Freigabe zur Arbeit"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Was umfasst der Begriff „Gefährdungsbeurteilung“?",
+                    "multi": false,
+                    "options": [
+                        "Vor dem Beginn jeder Arbeit sind die notwendigen Schutzmaßnahmen festzulegen",
+                        "Bewertung der elektrischen Risiken",
+                        "Während der Arbeit wird die Gefahr erkannt und dokumentiert!"
+                    ],
+                    "correct": [
+                        0
+                    ]
+                },
+                {
+                    "q": "Wer erteilt eine Durchführungserlaubnis?",
+                    "multi": false,
+                    "options": [
+                        "Der Betriebsleiter",
+                        "Der Anlagenverantwortliche",
+                        "Der Arbeitsverantwortliche"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Was umfasst der Begriff „Durchführungserlaubnis“?",
+                    "multi": false,
+                    "options": [
+                        "Die Erlaubnis Schaltaufträge auszustellen",
+                        "Genehmigung, die geplante Arbeit durchzuführen",
+                        "Genehmigung, die elektrische Anlage zu verkaufen"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Wer ist eine Elektrofachkraft?",
+                    "multi": false,
+                    "options": [
+                        "Eine Person mit erfolgreich abgeschlossener Lehre",
+                        "Ausgelernte Elektriker und Kollegen mit interner FA Ausbildung",
+                        "Eine Person mit geeigneter fachlicher Ausbildung, Kenntnissen und Erfahrungen, so dass sie Gefahren erkennen und vermeiden kann, die von der Elektrizität ausgehen"
+                    ],
+                    "correct": [
+                        2
+                    ]
+                },
+                {
+                    "q": "Wer ist eine elektrotechnisch unterwiesene Person?",
+                    "multi": false,
+                    "options": [
+                        "Ein Kollege, der von seiner Frau ausreichend unterwiesen wurde",
+                        "Eine Person, die durch Elektrofachkräfte ausreichend unterrichtet wurde, so dass sie Gefahren vermeiden kann",
+                        "Eine Person, welche sich eingehend mit dem elektrischen Strom und seiner Wirkung auf den menschlichen Körper befasst hat"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Wer ist Laie im Sinne der Norm?",
+                    "multi": false,
+                    "options": [
+                        "Laien gibt es viele",
+                        "Eine Person, die weder Elektrofachkraft noch elektrotechnisch unterwiesene Person ist"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Was ist Arbeiten unter Spannung im Sinne der Norm?",
+                    "multi": false,
+                    "options": [
+                        "Arbeiten im Nahbereich einer unter Spannung stehenden Anlage",
+                        "Jede Arbeit, bei der eine Person bewusst mit Körperteilen oder Werkzeugen, Ausrüstungen oder Vorrichtungen unter Spannung stehende Teile berührt oder in die Gefahrenzone gelangt",
+                        "Zufälliges Berühren von unter Spannung stehenden Niederspannungsanlagen bzw. unbewusstes Eindringen in die Annäherungszone"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Was ist Arbeiten in der Nähe unter Spannung stehender Teile im Sinne der Norm?",
+                    "multi": false,
+                    "options": [
+                        "Arbeiten im Nahbereich einer unter Spannung stehenden Hochspannungsanlage",
+                        "Alle Arbeiten, bei denen eine Person mit Körperteilen, Werkzeugen oder anderen Gegenständen in die Annäherungszone gelangt, ohne die Gefahrenzone zu erreichen",
+                        "Zufälliges Eindringen in die Annäherungszone"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Über welche Inhalte müssen alle an der Arbeit beteiligte Personen unterrichtet werden?",
+                    "multi": false,
+                    "options": [
+                        "Verwendung der persönlichen Schutzausrüstung, allgemeine Sicherheitsbestimmungen",
+                        "Arbeitnehmer/Innenschutzgesetz und Bauarbeiterschutzverordnung",
+                        "Einschlägige Sicherheitsanforderungen, Sicherheitsvorschriften und betriebliche Anweisungen"
+                    ],
+                    "correct": [
+                        2
+                    ]
+                },
+                {
+                    "q": "Welche Arbeitsvorbereitung muss schriftlich erfolgen?",
+                    "multi": false,
+                    "options": [
+                        "Alle wichtigen Arbeiten müssen schriftlich vorbereitet werden",
+                        "Die Vorbereitung komplexer Arbeiten muss schriftlich erfolgen",
+                        "Es muss keine schriftliche Arbeitsvorbereitung geben"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Welche wichtige Regelung gibt es bei der mündlichen Kommunikation?",
+                    "multi": false,
+                    "options": [
+                        "Bei fernmündlicher Kommunikation ist eine ausreichende Übertragungsqualität wichtig",
+                        "Der Informationsempfangende muss die Information wiederholen und der Absendende die richtige Informationswiederholung bestätigen",
+                        "Sie sollen nicht aneinander vorbeireden"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Welche Beispiele für Kennzeichnung der Arbeitsstelle sind zulässig? (Mehrfachnennung möglich)",
+                    "multi": true,
+                    "options": [
+                        "Anbringung der Erdungsgarnitur",
+                        "Die Kennzeichnung der Bereiche, die unter Spannung bleiben",
+                        "Die Anbringung einer Abdeckung gegenüber unter Spannung stehender Teile",
+                        "Die offene Kabelkünette",
+                        "Die Abstellung der Werkzeugtasche"
+                    ],
+                    "correct": [
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
+                },
+                {
+                    "q": "Im allgemeinen Teil der Arbeitsmethoden ist die Unterweisung der ausführenden Personen wie geregelt?",
+                    "multi": false,
+                    "options": [
+                        "Die ausführenden Personen sollen über eine allgemeine Unterweisung verfügen",
+                        "Bei Arbeitsbeginn und Beendigung der Arbeiten ist sicherzustellen, dass die ausführenden Personen aufgabenbezogen unterwiesen sind",
+                        "Nur der Arbeitsverantwortliche muss von seinem Vorgesetzten ausreichend unterwiesen werden"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Die Sicherheitsregel 2 „Gegen Wiedereinschalten sichern“ ist in der Norm geregelt. Welche Aussage stimmt?",
+                    "multi": false,
+                    "options": [
+                        "Alle Schaltgeräte, mit denen die Arbeitsstelle freigeschaltet worden ist, müssen gegen Wiedereinschalten gesichert werden, vorzugsweise durch Sperren des Betätigungsmechanismus",
+                        "Alle Schaltgeräte, mit denen die Arbeitsstelle unter Spannung gesetzt werden kann, müssen gegen Wiedereinschalten gesichert werden, vorzugsweise durch Sperren des Betätigungsmechanismus",
+                        "Es sind immer alle Schaltgeräte, unabhängig vom Einbauort gegen Wiedereinschalten zu sichern"
+                    ],
+                    "correct": [
+                        0
+                    ]
+                },
+                {
+                    "q": "Die Sicherheitsregel 3 „Spannungsfreiheit feststellen“ ist in der Norm geregelt. Welche Aussage stimmt?",
+                    "multi": false,
+                    "options": [
+                        "Die Spannungsfreiheit muss an oder so nahe wie möglich an der Arbeitsstelle allpolig festgestellt werden. Die ortsveränderlichen Spannungsprüfer sind unmittelbar vor und nach Möglichkeit auch nach Gebrauch zu überprüfen",
+                        "Die Spannungsfreiheit muss an oder so nahe wie möglich an der Arbeitsstelle einpolig festgestellt werden. Die ortsveränderlichen Spannungsprüfer sind unmittelbar vor und nach Möglichkeit auch nach Gebrauch zu überprüfen",
+                        "Die Spannungsfreiheit muss an oder so nahe wie möglich an der Arbeitsstelle allpolig festgestellt werden. Die ortsveränderlichen Spannungsprüfer sind nach Möglichkeit zu überprüfen"
+                    ],
+                    "correct": [
+                        0
+                    ]
+                },
+                {
+                    "q": "Die Sicherheitsregel 3 „Spannungsfreiheit feststellen“ ist in der Norm geregelt. Wer darf auf Spannungsfreiheit prüfen?",
+                    "multi": false,
+                    "options": [
+                        "Nur die EFK",
+                        "EFK und EUP",
+                        "EFK, EUP und Laie"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Wie sind Erd- und Kurzschließseile bei Hochspannungsanlagen an den Anlagenteil heranzuführen?",
+                    "multi": false,
+                    "options": [
+                        "Mit einer Hand",
+                        "Aus Gewichtsgründen immer mit zwei Händen",
+                        "Mit einer geeigneten, auf die Spannungshöhe abgestimmten Isolierstange"
+                    ],
+                    "correct": [
+                        2
+                    ]
+                },
+                {
+                    "q": "Was versteht man unter dem Begriff „Verfügungserlaubnis“?",
+                    "multi": false,
+                    "options": [
+                        "Verbindliche und eindeutige Meldung über die Herstellung und Einhaltung eines definierten Schaltzustandes bei der Arbeitsmethode „Arbeiten im spannungsfreien Zustand“",
+                        "Man darf im Gefahrenbereich arbeiten",
+                        "Ist eine Erlaubnis die gesamte Elektroanlage aus- und einzuschalten!"
+                    ],
+                    "correct": [
+                        0
+                    ]
+                },
+                {
+                    "q": "Welche allgemeinen Festlegungen kennen Sie hinsichtlich des Erdens und Kurzschließens bei Hochspannungsanlagen? (Mehrfachnennung möglich)",
+                    "multi": true,
+                    "options": [
+                        "Alle blanken Leiter sind im Arbeitsbereich allpolig zu erden und kurzzuschließen",
+                        "Mindestens eine Erd- und Kurzschließvorrichtung muss von der Arbeitsstelle aus sichtbar sein",
+                        "Ohne Leiterunterbrechung genügt eine einzige Erd- und Kurzschließvorrichtung"
+                    ],
+                    "correct": [
+                        0,
+                        1,
+                        2
+                    ]
+                },
+                {
+                    "q": "Welche speziellen Festlegungen kennen Sie hinsichtlich des Erdens und Kurzschließens bei Hochspannungskabeln?",
+                    "multi": false,
+                    "options": [
+                        "Hochspannungskabel müssen immer an der Arbeitsstelle geerdet und kurzgeschlossen werden",
+                        "Hochspannungskabel müssen immer an einer Ausschaltstelle geerdet und kurzgeschlossen werden",
+                        "Hochspannungskabel müssen immer an allen Ausschaltstellen geerdet und kurzgeschlossen werden"
+                    ],
+                    "correct": [
+                        2
+                    ]
+                },
+                {
+                    "q": "Welche Faustregel gibt es für die Gefahrenzone?",
+                    "multi": false,
+                    "options": [
+                        "1,5m",
+                        "1cm/kV",
+                        "10 m Radius",
+                        "0,5 m + ergometrische Komponente"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Die äußere Grenze der Gefahrenzone bei 20kV beträgt….?",
+                    "multi": false,
+                    "options": [
+                        "1,2 m nach oben",
+                        "220 mm Radius",
+                        "1m Radius",
+                        "0,5 m + ergometrische Komponente"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Die äußere Grenze der Gefahrenzone bei 110kV beträgt….?",
+                    "multi": false,
+                    "options": [
+                        "110 m nach oben",
+                        "1100 mm Radius",
+                        "11m Radius",
+                        "0,4m + Körpergröße"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Die äußere Grenze der Annäherungszone bei 110kV beträgt….?",
+                    "multi": false,
+                    "options": [
+                        "110 m Radius",
+                        "2 m Radius",
+                        "11m Radius",
+                        "2 m + Körpergröße"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Mit wem sind Arbeiten mit, in und an elektrischen Anlagen im Vorfeld abzustimmen bzw. wer ist davon zu informieren? (Mehrfachnennung möglich)",
+                    "multi": true,
+                    "options": [
+                        "Anlagenbetreiber",
+                        "Anlagenverantwortliche",
+                        "Sekretariat",
+                        "Betriebsrat"
+                    ],
+                    "correct": [
+                        0,
+                        1
+                    ]
+                },
+                {
+                    "q": "Warum ist eine einheitliche Schaltsprache von Bedeutung? (Mehrfachnennung möglich)",
+                    "multi": true,
+                    "options": [
+                        "damit alle Beteiligten über ihren Arbeitsauftrag Bescheid wissen",
+                        "damit alle Beteiligten das Gleiche tun",
+                        "damit es keine Missverständnisse gibt",
+                        "mit klaren Befehlen und Vollzugsmeldungen ist das Schalten sicherer"
+                    ],
+                    "correct": [
+                        1,
+                        2,
+                        3
+                    ]
+                },
+                {
+                    "q": "Was ist zu tun, wenn man den Schaltauftrag trotz Wiederholung nicht klar verstanden hat?",
+                    "multi": false,
+                    "options": [
+                        "Auf Verdacht hin schalten",
+                        "Einen Kollegen fragen",
+                        "Beim Schaltauftragsberechtigten solange nachfragen, bis der Auftrag klar und eindeutig verstanden wurde"
+                    ],
+                    "correct": [
+                        2
+                    ]
+                },
+                {
+                    "q": "Für welche Spannungsebenen gilt die Verfügungserlaubnis? (Mehrfachnennungen möglich)",
+                    "multi": true,
+                    "options": [
+                        "Bis 1000V",
+                        "Über 1000V",
+                        "Nur bis 1000V",
+                        "Nur über 1000V"
+                    ],
+                    "correct": [
+                        0,
+                        1
+                    ]
+                },
+                {
+                    "q": "Ist beim Einschalten eines Erdungstrenner vor Ort die Spannungsfreiheit mit einem Spannungstester festzustellen?",
+                    "multi": false,
+                    "options": [
+                        "Ja, wenn die örtlichen Gegebenheiten und vorhandenen Arbeitsmittel dies ermöglichen",
+                        "Ja, wenn dafür ausreichend Zeit ist",
+                        "Nein"
+                    ],
+                    "correct": [
+                        0
+                    ]
+                },
+                {
+                    "q": "Wer darf die Arbeitsmethode Arbeiten unter Spannung durchführen?",
+                    "multi": false,
+                    "options": [
+                        "Jeder",
+                        "Niemand",
+                        "In Abhängigkeit der Tätigkeit jede Elektrofachkraft oder elektrotechnisch unterwiesene Person mit Spezialausbildung"
+                    ],
+                    "correct": [
+                        2
+                    ]
+                },
+                {
+                    "q": "Warum sollen NH-Sicherungen nur in unbelasteten Stromkreis eingesetzt oder entfernt werden?",
+                    "multi": false,
+                    "options": [
+                        "Stimmt nicht, NH-Sicherungen können immer, auch unter Last eingesetzt oder entfernt werden.",
+                        "Beim Einsetzen oder Entfernen unter Last, kann an den Messerkontakten ein Lichtbogen auftreten. Das kann zu einem Störlichtbogen führen, verbunden mit lebensgefährlichen Verletzungen.",
+                        "Um das Sicherungselement und den Kontaktblock zu schonen."
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Warum dürfen PEN- und PE-Leiter keine Überstrom-Schutzeinrichtung und auch keine Schaltstelle enthalten?",
+                    "multi": false,
+                    "options": [
+                        "Eine Unterbrechung des PEN- oder des PE-Leiters kann bei eingeschalteten Betriebsmitteln zu lebensgefährlichen Berührungsspannungen führen.",
+                        "Stimmt nicht, PEN- und PE-Leiter können auch gegen Überstrom gesichert und auch geschalten werden.",
+                        "Weil es dadurch zu einem Netzausfall kommen könnte."
+                    ],
+                    "correct": [
+                        0
+                    ]
+                },
+                {
+                    "q": "Warum müssen in einem Drehstromtransformator die Wicklungen abgestützt werden?",
+                    "multi": false,
+                    "options": [
+                        "Um das Trafogehäuse zu schützen.",
+                        "Weil eine zu hohe Wicklung sonst nachgibt.",
+                        "Weil bei einem Kurzschluss große Kräfte auftreten, welche die Wicklungen verschieben oder Verformen können."
+                    ],
+                    "correct": [
+                        2
+                    ]
+                },
+                {
+                    "q": "Welche Aufgaben hat das Öl in einem Transformator? (Mehrfachnennung möglich)",
+                    "multi": true,
+                    "options": [
+                        "Es dient als Isolierstoff und als Kühlmittel.",
+                        "Es erdet den inneren Teil des Transformators.",
+                        "Ein Eindringen der Luft wird verhindert."
+                    ],
+                    "correct": [
+                        0
+                    ]
+                },
+                {
+                    "q": "Wodurch wird erreicht, dass die Wärme vom Ölkessel eines Transformators rasch abgeleitet wird?",
+                    "multi": false,
+                    "options": [
+                        "Die Oberfläche des Kessels wird durch Öltaschen, Harfen oder Radiatoren vergrößert.",
+                        "Durch eine Wasserkühlung.",
+                        "Die Spannung des Transformators wird herabgesetzt."
+                    ],
+                    "correct": [
+                        0
+                    ]
+                },
+                {
+                    "q": "Warum wird bei Öltransformatoren ein Ölausdehnungsgefäß benötigt?",
+                    "multi": false,
+                    "options": [
+                        "Damit im Notfall noch ein Reserve-Öl vorhanden ist.",
+                        "Damit das Öl zirkulieren kann und sich so besser kühlt.",
+                        "Öl dehnt sich bei Erwärmung aus und würde den Ölkessel sprengen."
+                    ],
+                    "correct": [
+                        2
+                    ]
+                },
+                {
+                    "q": "Welche Vorteile bieten Gießharztransformatoren?",
+                    "multi": false,
+                    "options": [
+                        "Sie können für höhere Leistungen verwendet werden.",
+                        "Sie können auch dort verwendet werden, wo Ölkesseltransformatoren nicht zulässig sind, z. B. in Werkhalle bzw. Arbeitsstätten.",
+                        "Der Buchholzschutz benötigt nur den Stauschieber."
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Was gibt die Schaltgruppe eines Drehstromtransformators an?",
+                    "multi": false,
+                    "options": [
+                        "Wie oft der Transformator Ein- und Aus-Geschaltet werden darf.",
+                        "Das Übersetzungsverhältnis der Eingangswicklung zur Ausgangswicklung.",
+                        "Die Schaltung der beiden Wicklungen und die Phasenlage zwischen Eingangsspannung und Ausgangsspannung."
+                    ],
+                    "correct": [
+                        2
+                    ]
+                },
+                {
+                    "q": "Wofür werden Transformatoren mit der Schaltgruppe Dy5 verwendet?",
+                    "multi": false,
+                    "options": [
+                        "Für große Verteilertransformatoren mit voll belastbarem Neutralleiter.",
+                        "Für Netzteile",
+                        "Für Trenntransformatoren im Bergwerk."
+                    ],
+                    "correct": [
+                        0
+                    ]
+                },
+                {
+                    "q": "Welche Vorteile hat die Schaltgruppe Yz5 gegenüber Yy0?",
+                    "multi": false,
+                    "options": [
+                        "Keine",
+                        "Bei Yz5 ist jede Strangwicklung auf 2 Eisenschenkel verteilt. Deshalb wird bei unsymmetrischer Belastung die Eingangswicklung gleichmäßiger belastet und der Neutralleiter kann voll belastet werden.",
+                        "Der Differenzialschutz kann leichter eingestellt werden."
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Womit kann die Ausgangsspannung von Transformatoren im Netzbetrieb verändert werden?",
+                    "multi": false,
+                    "options": [
+                        "Mit einen Laststufenschalter.",
+                        "Durch Änderung der Wicklungen.",
+                        "Leider im Netzbetrieb nicht möglich."
+                    ],
+                    "correct": [
+                        0
+                    ]
+                },
+                {
+                    "q": "Warum muss die Ausgangsspannung von Transformatoren im Netz immer wieder verändert werden?",
+                    "multi": false,
+                    "options": [
+                        "Muss nicht verändert werden, denn die Ausgangsspannung des Transformators bleibt konstant.",
+                        "Um den Ausgangsstrom im Nennbereich zu halten.",
+                        "Um die unterschiedliche Netzbelastung und somit die veränderte Ausgangsspannung am Transformator wieder an die Netzspannung anzupassen."
+                    ],
+                    "correct": [
+                        2
+                    ]
+                },
+                {
+                    "q": "Welche Voraussetzungen müssen beim Parallelbetrieb von Transformatoren erfüllt werden? (Mehrfachnennung möglich)",
+                    "multi": true,
+                    "options": [
+                        "Keine",
+                        "Gleiche Bemessungsspannung der parallel zu schaltenden Wicklungen.",
+                        "Annähernd gleiche Kurzschluss-Spannung (max. ±10% vom Mittelwert)",
+                        "Gleiche Kennzahlen der Schaltgruppen.",
+                        "Möglichst die gleiche Bemessungsleistung (max. 3:1)",
+                        "Gleiche Kühlmöglichkeit der Transformatoren.",
+                        "Gleiche Schutzeinrichtung der Transformatoren."
+                    ],
+                    "correct": [
+                        1,
+                        2,
+                        3,
+                        4
+                    ]
+                },
+                {
+                    "q": "Wodurch erreicht man bei parallel zu schaltenden Transformatoren eingangsseitig und ausgangsseitig die gleiche Phasenlage?",
+                    "multi": false,
+                    "options": [
+                        "Durch Transformatoren mit gleicher Schaltgruppe.",
+                        "Durch einen Phasenumschalter.",
+                        "Durch ein Phasenüberwachungsmessgerät."
+                    ],
+                    "correct": [
+                        0
+                    ]
+                },
+                {
+                    "q": "Nennen Sie die beiden wichtigsten Schutzeinrichtungen für Drehstromtransformatoren.",
+                    "multi": false,
+                    "options": [
+                        "Buchholzschutz und Differenzialschutz.",
+                        "Erdung und Isolationsüberwachung.",
+                        "Kurz- und Überlastschutz."
+                    ],
+                    "correct": [
+                        0
+                    ]
+                },
+                {
+                    "q": "Welche Aufgabe hat der Buchholzschutz?",
+                    "multi": false,
+                    "options": [
+                        "Schützt den Transformator vor Übertemperatur.",
+                        "Erkennt einen Erdschluss und schaltet den Transformator ab.",
+                        "Er hat den Transformator vor Schäden durch innere Störungen oder Überlastung zu schützen."
+                    ],
+                    "correct": [
+                        2
+                    ]
+                },
+                {
+                    "q": "Warum werden Übertragungsnetze mit hohen Spannungen verwendet?",
+                    "multi": false,
+                    "options": [
+                        "Um die elektrische Energie günstig zu übertragen.",
+                        "Um die Verlustleistungen auf der Übertragungsleitung möglichst gering zu halten.",
+                        "Um die elektrische Energie einfach zu übertragen."
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Gegen was müssen Freileitungen geschützt werden?",
+                    "multi": false,
+                    "options": [
+                        "Kriechströme",
+                        "Erdschluss und Kurzschluss",
+                        "Feuchtigkeit"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Bei einem Erdschluss in einem Netz mit freiem Sternpunkt kann es zu sehr großen Strömen kommen. Durch das Dazuschalten von Induktivitäten (Peterson-Spule) zwischen Sternpunkt und Erde kann der Erdschlussstrom gering gehalten werden. Wie nennt man dieses Netz?",
+                    "multi": false,
+                    "options": [
+                        "gelöschtes Netz",
+                        "sicheres Netz",
+                        "fixiertes Netz",
+                        "Erdschluss sicheres Netz"
+                    ],
+                    "correct": [
+                        0
+                    ]
+                },
+                {
+                    "q": "In vermaschten Netzen werden zum Kurz- und Erdschlussschutz Distanzschutzgeräte eingesetzt. Was berücksichtigen sie?",
+                    "multi": false,
+                    "options": [
+                        "Überstrom und den Zeitlichen Verlauf vom Fehler",
+                        "Überstrom, Energieflussrichtung und die Entfernung zum Fehler",
+                        "Überstrom und die Entfernung zum Fehler"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Für Hochspannungsleitungen werden hauptsächlich welche Leitungsmaterialien verwendet?",
+                    "multi": false,
+                    "options": [
+                        "Kupfer-Stahl-Seile",
+                        "Aluminium-Stahl-Seile",
+                        "Stahl-Seile"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Eine Baufirma führt Kanalbauarbeiten im Bereich einer blanken Hochspannungsfreileitung durch. Wer ist für die Unterweisung der ausführenden Arbeitnehmer verantwortlich?",
+                    "multi": false,
+                    "options": [
+                        "Der Anlagenverantwortliche des Netzbetreibers",
+                        "Der Arbeitgeber der ausführenden Baufirma",
+                        "Das Arbeitsinspektorat bzw. die AUVA"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Die Maschinenring Service GmbH führt Rasenmäharbeiten in einem Umspannwerk durch. Wer ist für die Unterweisung der ausführenden Arbeitnehmer verantwortlich?",
+                    "multi": false,
+                    "options": [
+                        "Der Anlagenverantwortliche des Netzbetreibers",
+                        "Der Arbeitgeber der ausführenden Firma",
+                        "Das Arbeitsinspektorat bzw. die AUVA",
+                        "Sicherheitsfachkraft des Netzbetreibers"
+                    ],
+                    "correct": [
+                        0
+                    ]
+                },
+                {
+                    "q": "Durch Zufall stellt ein Netzmonteur ein unzulässiges Eindringen in die Annäherungszone einer unter Spannung stehenden blanken Freileitung bei Grabungsarbeiten durch eine Baufirma fest. Welcher Handlungsbedarf ergibt sich aus dieser Situation für den Netzmonteur?",
+                    "multi": false,
+                    "options": [
+                        "keiner",
+                        "Information an den unmittelbaren Vorgesetzten bzw. Anlagenverantwortlichen",
+                        "Alle auf der Baustelle tätigen Mitarbeiter ausreichend unterweisen, sofern sie der deutschen Sprache mächtig sind"
+                    ],
+                    "correct": [
+                        1
+                    ]
+                },
+                {
+                    "q": "Welcher Handlungsbedarf ergibt sich aus dieser Situation für den unmittelbar Vorgesetzten bzw. den Anlagenverantwortlichen?",
+                    "multi": false,
+                    "options": [
+                        "keiner",
+                        "Information an den unmittelbaren Vorgesetzten, z.B. Betriebsleiter",
+                        "Information der ausführenden Firma über die Spannungshöhe der Leitung und die erforderlichen Schutzabstände lt. ÖVE/ÖNORM EN 50110-1 mit zur Verfügung stehendem Formblatt"
+                    ],
+                    "correct": [
+                        2
+                    ]
+                }
+            ]
+        };
+
+        let quiz = [];
+        let current = 0;
+        let score = 0;
+        let userSelections = [];
+        let checked = false;
+
+        const screenStart = document.getElementById('screen-start');
+        const screenQuiz = document.getElementById('screen-quiz');
+        const screenSummary = document.getElementById('screen-summary');
+
+        const btnStart = document.getElementById('btn-start');
+        const btnCheck = document.getElementById('btn-check');
+        const btnNext = document.getElementById('btn-next');
+        const btnRestart = document.getElementById('btn-restart');
+
+        const progressLabel = document.getElementById('progress-label');
+        const scoreLabel = document.getElementById('score-label');
+        const progressFill = document.getElementById('progress-fill');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedback = document.getElementById('feedback');
+
+        function shuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function startQuiz() {
+            const allQuestions = [...questions.questions];
+            const followUp = allQuestions.pop();
+            const mainQuestion = allQuestions.pop();
+
+            quiz = shuffle(allQuestions);
+            const pos = Math.floor(Math.random() * (quiz.length + 1));
+            quiz.splice(pos, 0, mainQuestion, followUp);
+
+            current = 0;
+            score = 0;
+            userSelections = quiz.map(() => []);
+            screenStart.classList.add('hidden');
+            screenSummary.classList.add('hidden');
+            screenQuiz.classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            checked = false;
+            const q = quiz[current];
+            progressLabel.textContent = `Frage ${current + 1} / ${quiz.length}`;
+            scoreLabel.textContent = `Richtig: ${score}`;
+            progressFill.style.width = `${(current / quiz.length) * 100}%`;
+
+            questionText.textContent = q.q;
+
+            optionsContainer.innerHTML = '';
+            q.options.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.dataset.idx = idx;
+
+                const input = document.createElement('input');
+                input.type = true ? 'checkbox' : 'radio';
+                input.name = 'option';
+                input.value = idx;
+
+                const span = document.createElement('span');
+                span.className = 'option-text';
+                span.textContent = opt;
+
+                div.appendChild(input);
+                div.appendChild(span);
+
+                div.addEventListener('click', (e) => {
+                    if (checked) return;
+                    if (e.target.tagName !== 'INPUT') {
+                        if (true) { input.checked = !input.checked; }
+                        else { input.checked = true; }
+                    }
+                    if (!true) {
+                        document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                        div.classList.add('selected');
+                    } else {
+                        div.classList.toggle('selected', input.checked);
+                    }
+                });
+
+                optionsContainer.appendChild(div);
+            });
+
+            feedback.classList.remove('show', 'ok', 'bad');
+            feedback.textContent = '';
+            btnCheck.classList.remove('hidden');
+            btnCheck.disabled = false;
+            btnNext.classList.add('hidden');
+        }
+
+        function getSelectedIndices() {
+            return Array.from(optionsContainer.querySelectorAll('input'))
+                .filter(i => i.checked)
+                .map(i => parseInt(i.value));
+        }
+
+        function arraysEqualAsSets(a, b) {
+            if (a.length !== b.length) return false;
+            const sa = [...a].sort().join(',');
+            const sb = [...b].sort().join(',');
+            return sa === sb;
+        }
+
+        btnCheck.addEventListener('click', () => {
+            const q = quiz[current];
+            const selected = getSelectedIndices();
+            if (selected.length === 0) {
+                feedback.className = 'feedback show bad';
+                feedback.textContent = 'Bitte wähle mindestens eine Antwort.';
+                return;
+            }
+            checked = true;
+            userSelections[current] = selected;
+
+            const isCorrect = arraysEqualAsSets(selected, q.correct);
+            if (isCorrect) score++;
+
+            const optionDivs = optionsContainer.querySelectorAll('.option');
+            optionDivs.forEach(div => {
+                const idx = parseInt(div.dataset.idx);
+                div.classList.add('disabled');
+                div.querySelector('input').disabled = true;
+                const isSelected = selected.includes(idx);
+                const isRight = q.correct.includes(idx);
+                if (isRight) {
+                    div.classList.add('correct');
+                } else if (isSelected && !isRight) {
+                    div.classList.add('wrong');
+                }
+            });
+
+            feedback.className = 'feedback show ' + (isCorrect ? 'ok' : 'bad');
+            feedback.textContent = isCorrect
+                ? '✔ Richtig!'
+                : '✘ Leider falsch. Die richtige(n) Antwort(en) sind grün markiert.';
+
+            scoreLabel.textContent = `Richtig: ${score}`;
+            btnCheck.classList.add('hidden');
+            btnNext.classList.remove('hidden');
+        });
+
+        btnNext.addEventListener('click', () => {
+            current++;
+            if (current >= quiz.length) {
+                showSummary();
+            } else {
+                renderQuestion();
+            }
+        });
+
+        function showSummary() {
+            progressFill.style.width = '100%';
+            screenQuiz.classList.add('hidden');
+            screenSummary.classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = `${score} / ${quiz.length}`;
+            const pct = Math.round((score / quiz.length) * 100);
+            document.getElementById('final-sub').textContent = `${pct}% richtig beantwortet`;
+
+            const list = document.getElementById('summary-list');
+            list.innerHTML = '';
+
+            quiz.forEach((q, qi) => {
+                const sel = userSelections[qi] || [];
+                const isCorrect = arraysEqualAsSets(sel, q.correct);
+
+                const item = document.createElement('div');
+                item.className = 'summary-item';
+
+                const res = document.createElement('div');
+                res.className = 'res ' + (isCorrect ? 'ok' : 'bad');
+                res.textContent = isCorrect ? 'Richtig' : 'Falsch';
+                item.appendChild(res);
+
+                const qDiv = document.createElement('div');
+                qDiv.className = 'q';
+                qDiv.textContent = `${qi + 1}. ${q.q}`;
+                item.appendChild(qDiv);
+
+                q.options.forEach((opt, idx) => {
+                    const line = document.createElement('div');
+                    line.className = 'opt-line';
+
+                    let tagHtml = '';
+                    const isRight = q.correct.includes(idx);
+                    const wasSelected = sel.includes(idx);
+
+                    if (isRight) {
+                        tagHtml = '<span class="tag correct">richtig</span>';
+                    } else if (wasSelected) {
+                        tagHtml = '<span class="tag chosen-wrong">deine Wahl</span>';
+                    }
+
+                    line.innerHTML = `${tagHtml ? tagHtml : '<span style="width:0"></span>'}<span></span>`;
+                    line.querySelector('span:last-child').textContent = opt;
+                    item.appendChild(line);
+                });
+
+                list.appendChild(item);
+            });
+        }
+
+        btnStart.addEventListener('click', startQuiz);
+        btnRestart.addEventListener('click', () => {
+            screenSummary.classList.add('hidden');
+            screenStart.classList.remove('hidden');
+        });
+    </script>
+</body>
+
+</html>
